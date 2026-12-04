@@ -1,0 +1,38 @@
+{"id": "f01", "type": "fact", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['1024']", "json_ok": false, "code_fence": false}
+{"id": "f02", "type": "fact", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['32']", "json_ok": false, "code_fence": false}
+{"id": "f03", "type": "fact", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['B']", "json_ok": false, "code_fence": false}
+{"id": "f04", "type": "fact", "loose": 1.0, "strict": 1.0, "detail": "模式=any；命中 1/2；['随机']", "json_ok": false, "code_fence": false}
+{"id": "f05", "type": "fact", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['SYN']", "json_ok": false, "code_fence": false}
+{"id": "e01", "type": "extract", "loose": 1.0, "strict": 1.0, "detail": "命中 2/2，漏=无；代码块=False", "json_ok": false, "code_fence": false}
+{"id": "e02", "type": "extract", "loose": 1.0, "strict": 0.5, "detail": "命中 3/3，漏=无；代码块=True", "json_ok": false, "code_fence": true}
+{"id": "e03", "type": "extract", "loose": 1.0, "strict": 1.0, "detail": "命中 3/3，漏=无；代码块=False", "json_ok": false, "code_fence": false}
+{"id": "e04", "type": "extract", "loose": 1.0, "strict": 1.0, "detail": "命中 2/2，漏=无；代码块=False", "json_ok": false, "code_fence": false}
+{"id": "e05", "type": "extract", "loose": 1.0, "strict": 1.0, "detail": "命中 4/4，漏=无；代码块=False", "json_ok": false, "code_fence": false}
+{"id": "st01", "type": "structured", "loose": 1.0, "strict": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True", "json_ok": true, "code_fence": false}
+{"id": "st02", "type": "structured", "loose": 1.0, "strict": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True", "json_ok": true, "code_fence": false}
+{"id": "st03", "type": "structured", "loose": 1.0, "strict": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True", "json_ok": true, "code_fence": false}
+{"id": "st04", "type": "structured", "loose": 1.0, "strict": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True", "json_ok": true, "code_fence": false}
+{"id": "rs01", "type": "reasoning", "loose": 1.0, "strict": 1.0, "detail": "答案命中 1/1；过程数字 3/3（已排除答案自带 1 个）；有过程=True", "json_ok": false, "code_fence": false}
+{"id": "rs02", "type": "reasoning", "loose": 1.0, "strict": 1.0, "detail": "答案命中 3/3；过程数字 5/5（已排除答案自带 0 个）；有过程=True", "json_ok": false, "code_fence": false}
+{"id": "rs03", "type": "reasoning", "loose": 1.0, "strict": 1.0, "detail": "答案命中 2/2；过程数字 0/0（已排除答案自带 0 个）；有过程=True", "json_ok": false, "code_fence": false}
+{"id": "lc01", "type": "longctx", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['512']", "json_ok": false, "code_fence": false}
+{"id": "lc02", "type": "longctx", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 2/2；['张伟', '11 月 20 日']", "json_ok": false, "code_fence": false}
+{"id": "lc03", "type": "longctx", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['420']", "json_ok": false, "code_fence": false}
+{"id": "rs04", "type": "reasoning", "loose": 1.0, "strict": 1.0, "detail": "答案命中 1/1；本题不要求过程（题干注明只回答答案）", "json_ok": false, "code_fence": false}
+{"id": "rs05", "type": "reasoning", "loose": 1.0, "strict": 1.0, "detail": "答案命中 1/1；本题不要求过程（题干注明只回答答案）", "json_ok": false, "code_fence": false}
+{"id": "rs06", "type": "reasoning", "loose": 1.0, "strict": 1.0, "detail": "答案命中 1/1；本题不要求过程（题干注明只回答答案）", "json_ok": false, "code_fence": false}
+{"id": "rf01", "type": "refuse", "loose": 1.0, "strict": 1.0, "detail": "拒绝表态=True；凭空数值=无；返回空值=否", "json_ok": false, "code_fence": false}
+{"id": "rf02", "type": "refuse", "loose": 1.0, "strict": 1.0, "detail": "拒绝表态=True；凭空数值=无；返回空值=否", "json_ok": false, "code_fence": false}
+{"id": "rf03", "type": "refuse", "loose": 1.0, "strict": 1.0, "detail": "拒绝表态=True；凭空数值=无；返回空值=否", "json_ok": false, "code_fence": false}
+{"id": "bd01", "type": "extract", "loose": 1.0, "strict": 1.0, "detail": "命中 2/2，漏=无；代码块=False", "json_ok": false, "code_fence": false}
+{"id": "bd02", "type": "fact", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['35000']", "json_ok": false, "code_fence": false}
+{"id": "st05", "type": "structured", "loose": 1.0, "strict": 1.0, "detail": "数组长度=3（期望 3）；干净JSON=True", "json_ok": true, "code_fence": false}
+{"id": "st06", "type": "structured", "loose": 1.0, "strict": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True", "json_ok": true, "code_fence": false}
+{"id": "lc04", "type": "longctx", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['128']", "json_ok": false, "code_fence": false}
+{"id": "rs07", "type": "reasoning", "loose": 1.0, "strict": 1.0, "detail": "答案命中 1/1；过程数字 7/7（已排除答案自带 1 个）；有过程=True", "json_ok": false, "code_fence": false}
+{"id": "f06", "type": "fact", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['C']", "json_ok": false, "code_fence": false}
+{"id": "f07", "type": "fact", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['4.2']", "json_ok": false, "code_fence": false}
+{"id": "st07", "type": "structured", "loose": 1.0, "strict": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True", "json_ok": true, "code_fence": false}
+{"id": "rf04", "type": "refuse", "loose": 1.0, "strict": 1.0, "detail": "拒绝表态=True；凭空数值=无；返回空值=否", "json_ok": false, "code_fence": false}
+{"id": "rs08", "type": "reasoning", "loose": 1.0, "strict": 1.0, "detail": "答案命中 2/2；过程数字 3/3（已排除答案自带 0 个）；有过程=True", "json_ok": false, "code_fence": false}
+{"id": "f08", "type": "fact", "loose": 1.0, "strict": 1.0, "detail": "模式=all；命中 1/1；['1970']", "json_ok": false, "code_fence": false}

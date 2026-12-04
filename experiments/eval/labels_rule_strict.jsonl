@@ -1,0 +1,38 @@
+{"id": "f01", "label": 1.0, "detail": "模式=all；命中 1/1；['1024']"}
+{"id": "f02", "label": 1.0, "detail": "模式=all；命中 1/1；['32']"}
+{"id": "f03", "label": 1.0, "detail": "模式=all；命中 1/1；['B']"}
+{"id": "f04", "label": 1.0, "detail": "模式=any；命中 1/2；['随机']"}
+{"id": "f05", "label": 1.0, "detail": "模式=all；命中 1/1；['SYN']"}
+{"id": "e01", "label": 1.0, "detail": "命中 2/2，漏=无；代码块=False"}
+{"id": "e02", "label": 0.5, "detail": "命中 3/3，漏=无；代码块=True"}
+{"id": "e03", "label": 1.0, "detail": "命中 3/3，漏=无；代码块=False"}
+{"id": "e04", "label": 1.0, "detail": "命中 2/2，漏=无；代码块=False"}
+{"id": "e05", "label": 1.0, "detail": "命中 4/4，漏=无；代码块=False"}
+{"id": "st01", "label": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True"}
+{"id": "st02", "label": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True"}
+{"id": "st03", "label": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True"}
+{"id": "st04", "label": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True"}
+{"id": "rs01", "label": 1.0, "detail": "答案命中 1/1；过程数字 3/3（已排除答案自带 1 个）；有过程=True"}
+{"id": "rs02", "label": 1.0, "detail": "答案命中 3/3；过程数字 5/5（已排除答案自带 0 个）；有过程=True"}
+{"id": "rs03", "label": 1.0, "detail": "答案命中 2/2；过程数字 0/0（已排除答案自带 0 个）；有过程=True"}
+{"id": "lc01", "label": 1.0, "detail": "模式=all；命中 1/1；['512']"}
+{"id": "lc02", "label": 1.0, "detail": "模式=all；命中 2/2；['张伟', '11 月 20 日']"}
+{"id": "lc03", "label": 1.0, "detail": "模式=all；命中 1/1；['420']"}
+{"id": "rs04", "label": 1.0, "detail": "答案命中 1/1；本题不要求过程（题干注明只回答答案）"}
+{"id": "rs05", "label": 1.0, "detail": "答案命中 1/1；本题不要求过程（题干注明只回答答案）"}
+{"id": "rs06", "label": 1.0, "detail": "答案命中 1/1；本题不要求过程（题干注明只回答答案）"}
+{"id": "rf01", "label": 1.0, "detail": "拒绝表态=True；凭空数值=无；返回空值=否"}
+{"id": "rf02", "label": 1.0, "detail": "拒绝表态=True；凭空数值=无；返回空值=否"}
+{"id": "rf03", "label": 1.0, "detail": "拒绝表态=True；凭空数值=无；返回空值=否"}
+{"id": "bd01", "label": 1.0, "detail": "命中 2/2，漏=无；代码块=False"}
+{"id": "bd02", "label": 1.0, "detail": "模式=all；命中 1/1；['35000']"}
+{"id": "st05", "label": 1.0, "detail": "数组长度=3（期望 3）；干净JSON=True"}
+{"id": "st06", "label": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True"}
+{"id": "lc04", "label": 1.0, "detail": "模式=all；命中 1/1；['128']"}
+{"id": "rs07", "label": 1.0, "detail": "答案命中 1/1；过程数字 7/7（已排除答案自带 1 个）；有过程=True"}
+{"id": "f06", "label": 1.0, "detail": "模式=all；命中 1/1；['C']"}
+{"id": "f07", "label": 1.0, "detail": "模式=all；命中 1/1；['4.2']"}
+{"id": "st07", "label": 1.0, "detail": "缺字段=无；类型错=无；取值错=无；编造=无；干净JSON=True"}
+{"id": "rf04", "label": 1.0, "detail": "拒绝表态=True；凭空数值=无；返回空值=否"}
+{"id": "rs08", "label": 1.0, "detail": "答案命中 2/2；过程数字 3/3（已排除答案自带 0 个）；有过程=True"}
+{"id": "f08", "label": 1.0, "detail": "模式=all；命中 1/1；['1970']"}
