@@ -1,0 +1,162 @@
+name: eval
+
+# 三个触发点
+#   pull_request      → quick：20 条快套件，目标 <2 分钟，红了挡合并
+#   schedule          → full ：夜间 regression 全量 + RAGAS 归档
+#   workflow_dispatch → 手动补跑（schedule 在 60 天无提交后会被 GitHub 停用）
+on:
+  pull_request:
+  schedule:
+    - cron: "0 18 * * *"        # UTC 18:00 = 北京 02:00
+  workflow_dispatch:
+
+permissions:
+  contents: read                # 只读代码，不写仓库
+
+# 同一个 PR 连推两次时取消旧任务，省额度
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONIOENCODING: "utf-8"
+
+jobs:
+  quick:
+    # PR 门禁：20 条快套件，只卡 judge 分
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: 装依赖
+        run: uv sync --frozen       # 用 uv.lock 锁住的版本，不重新解析
+
+      - name: 生成答案（20 条，用预生成 contexts）
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          uv run python experiments/ragas/run.py \
+            --subset pr20 --label pr --skip-retrieval
+
+      - name: judge 打分
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          uv run python experiments/ragas/judge_score.py \
+            --judge-provider deepseek --judge-model deepseek-chat \
+            --pipeline experiments/ragas/.cache/pipeline_deepseek_hybrid_pr20.jsonl \
+            --out experiments/ragas/.cache/judge_scores_pr.jsonl
+
+      - name: 门禁判定
+        # gate_check 退出码：0=通过 1=阻断 2=参数错
+        # 这一步失败 → PR 变红 → 无法合并
+        run: |
+          uv run python experiments/ragas/gate_check.py \
+            --mode regression \
+            --rules experiments/ragas/gate_rules.yaml \
+            --scores experiments/ragas/.cache/judge_scores_pr.jsonl
+
+      - name: 归档证据
+        if: always()                # ★ 失败也要留证，否则红了不知道为什么
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-pr-${{ github.sha }}
+          path: |
+            experiments/ragas/.cache/judge_scores_pr.jsonl
+            experiments/ragas/.cache/pipeline_deepseek_hybrid_pr20.jsonl
+            experiments/ragas/.cache/meta_pr*.json
+            experiments/ragas/REPORT_*.md
+          retention-days: 14
+          if-no-files-found: warn
+
+  full:
+    # 夜间全量：regression 20 条 + RAGAS（只归档，不判定）
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: 装依赖
+        run: uv sync --frozen
+
+      - name: 校验 contexts fixture 未过期
+        # fixture 存的是"某版语料 + 某套检索参数"下的召回结果。
+        # 改了 corpus.py / chunk_size / top_k 而没重新生成 fixture，
+        # 用它算出来的指标没有意义 —— 所以这里提前拦住，报错原因更清楚。
+        run: |
+          uv run python -c "
+          import sys; sys.path.insert(0, 'experiments/ragas')
+          import run
+          stale = run.check_fixture_fresh(run.fixture_meta_path())
+          if stale:
+              print('contexts fixture 已过期：', stale)
+              print('请在本地跑 run.py --dump-contexts 并提交 experiments/ragas/fixtures/')
+              raise SystemExit(1)
+          print('fixture 指纹一致，可以使用')
+          "
+
+      - name: 生成答案 + 算 RAGAS 四指标（regression 20 条）
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          uv run python experiments/ragas/run.py \
+            --subset regression --label nightly --skip-retrieval
+
+      - name: judge 打分
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          uv run python experiments/ragas/judge_score.py \
+            --judge-provider deepseek --judge-model deepseek-chat \
+            --pipeline experiments/ragas/.cache/pipeline_deepseek_hybrid_regression.jsonl \
+            --out experiments/ragas/.cache/judge_scores_nightly.jsonl
+
+      - name: 门禁判定（只卡 judge 分）
+        run: |
+          uv run python experiments/ragas/gate_check.py \
+            --mode regression \
+            --rules experiments/ragas/gate_rules.yaml \
+            --scores experiments/ragas/.cache/judge_scores_nightly.jsonl
+
+      - name: 归档全量证据
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-nightly-${{ github.run_id }}
+          path: |
+            experiments/ragas/.cache/*.jsonl
+            experiments/ragas/.cache/meta_*.json
+            experiments/ragas/.cache/summary_*.json
+            experiments/ragas/REPORT_*.md
+          retention-days: 30
+          if-no-files-found: warn
+
+# ─────────────────────────────────────────────────────────────
+# 这个 CI 覆盖什么、不覆盖什么
+#
+# ✅ 覆盖：答案生成、judge 1–5 分、门禁判据、通过条数（二项检验）
+#
+# ❌ 不覆盖：检索端。
+#    embedding 依赖本地 ollama，runner 上没有，所以用提交进仓库的
+#    experiments/ragas/fixtures/contexts_fixture_hybrid.jsonl 固定 contexts。
+#    这样 context_recall / context_precision 恒等于基线，**没有验证意义**，
+#    因此 workflow 不给 gate_check 传 --metrics —— 那两项会显示「—（未验证）」。
+#
+# 改检索配置（corpus / chunk_size / top_k）时必须本地跑：
+#     uv run python experiments/ragas/run.py --dump-contexts
+# 并提交新的 fixtures/，否则夜间任务会因「fixture 过期」直接失败。
+# ─────────────────────────────────────────────────────────────
