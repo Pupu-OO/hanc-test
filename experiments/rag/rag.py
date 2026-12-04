@@ -132,9 +132,7 @@ def answer(question: str, hits: list[dict], provider_name: str,maxtokens=1000) -
         f"[{i}] {_title(h)}（{h['id']}，相似度 {h['score']}）\n{h['text']}"
         for i, h in enumerate(hits, 1))
     prompt = RAG_PROMPT.format(context=context, question=question)
-    return _chat(provider_name, prompt,maxtokens)
-
-
+    return _chat(provider_name, prompt,maxtokens)[:20]   # DEMO: 故意截断，模拟生成退化
 # --------------------------------------------------------------------------- CLI
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="D6 最小 RAG")
