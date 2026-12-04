@@ -1,0 +1,1705 @@
+{
+  "evalId": "eval-wgk-2026-12-01T09:58:56",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-01T09:58:56.328Z",
+    "prompts": [
+      {
+        "raw": "你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    {{contexts}}\n问题：\n    {{question}}\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+        "label": "prompt\\rag.txt: 你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    {{contexts}}\n问题：\n    {{question}}\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+        "id": "777897716337a1d0869268804ecc82d06f34868aafa0f5588342721b9c457bba",
+        "provider": "moonshot:kimi-k3.1-pro",
+        "metrics": {
+          "score": 3,
+          "testPassCount": 3,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 3,
+          "assertPassCount": 3,
+          "assertFailCount": 0,
+          "totalLatencyMs": 9703,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 745,
+            "total": 745,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      },
+      {
+        "raw": "你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    {{contexts}}\n问题：\n    {{question}}\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+        "label": "prompt\\rag.txt: 你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    {{contexts}}\n问题：\n    {{question}}\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+        "id": "777897716337a1d0869268804ecc82d06f34868aafa0f5588342721b9c457bba",
+        "provider": "deepseek:deepseek-chat",
+        "metrics": {
+          "score": 3,
+          "testPassCount": 3,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 3,
+          "assertPassCount": 3,
+          "assertFailCount": 0,
+          "totalLatencyMs": 545,
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 275,
+            "total": 275,
+            "numRequests": 3,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0,
+          "incurredCost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "incurredCost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('200');\n"
+              }
+            }
+          ]
+        },
+        "id": "8d270dc9-ef87-49e6-9d16-65e922bc834e",
+        "latencyMs": 200,
+        "namedScores": {},
+        "prompt": {
+          "raw": "你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    [1] 网关对单个客户端 IP 的调用上限为每分钟 200 次，超出后返回 429，并附带 Retry-After 头。\n问题：\n    单个客户端 IP 每分钟的调用上限是多少？\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "label": "prompt\\rag.txt: 你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    {{contexts}}\n问题：\n    {{question}}\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "config": {}
+        },
+        "promptId": "777897716337a1d0869268804ecc82d06f34868aafa0f5588342721b9c457bba",
+        "promptIdx": 1,
+        "provider": {
+          "id": "deepseek:deepseek-chat",
+          "label": ""
+        },
+        "response": {
+          "output": "单个客户端 IP 每分钟的调用上限是 200 次。[1]",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 106,
+            "total": 106,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 200,
+          "finishReason": "stop",
+          "cost": 0,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-allow-credentials": "true",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 01 Dec 2026 09:33:14 GMT",
+                "eo-cache-status": "MISS",
+                "eo-log-uuid": "5827574420545419141",
+                "server": "openresty",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+                "x-content-type-options": "nosniff",
+                "x-ds-trace-id": "90ba90a612796e2f623274ee54c4ba36"
+              }
+            }
+          },
+          "incurredCost": 0
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "contexts": "[1] 网关对单个客户端 IP 的调用上限为每分钟 200 次，超出后返回 429，并附带 Retry-After 头。",
+            "question": "单个客户端 IP 每分钟的调用上限是多少？"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('200');\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 106,
+          "total": 106,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "contexts": "[1] 网关对单个客户端 IP 的调用上限为每分钟 200 次，超出后返回 429，并附带 Retry-After 头。",
+          "question": "单个客户端 IP 每分钟的调用上限是多少？"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 01 Dec 2026 09:33:14 GMT",
+              "eo-cache-status": "MISS",
+              "eo-log-uuid": "5827574420545419141",
+              "server": "openresty",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+              "x-content-type-options": "nosniff",
+              "x-ds-trace-id": "90ba90a612796e2f623274ee54c4ba36"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('200');\n"
+              }
+            }
+          ]
+        },
+        "id": "73a64b87-5b8b-4ede-8ce5-33afeccae8fb",
+        "latencyMs": 3195,
+        "namedScores": {},
+        "prompt": {
+          "raw": "你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    [1] 网关对单个客户端 IP 的调用上限为每分钟 200 次，超出后返回 429，并附带 Retry-After 头。\n问题：\n    单个客户端 IP 每分钟的调用上限是多少？\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "label": "prompt\\rag.txt: 你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    {{contexts}}\n问题：\n    {{question}}\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "config": {}
+        },
+        "promptId": "777897716337a1d0869268804ecc82d06f34868aafa0f5588342721b9c457bba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "moonshot:kimi-k3.1-pro",
+          "label": ""
+        },
+        "response": {
+          "output": "Thinking: 用户要求根据材料回答问题，一句话，结尾注明依据片段编号。材料：网关对单个客户端IP调用上限每分钟200次，超出返回429并Retry-After。问题只问上限。答案：单个客户端IP每分钟调用上限为200次[1]。需要确保一句话，结尾编号。可写“单个客户端 IP 每分钟的调用上限是 200 次。[1]”但例子结尾注明[1]，标点位置可以“单个客户端 IP 每分钟的调用上限是 200 次[1]”。简洁。\n\n单个客户端 IP 每分钟的调用上限是 200 次[1]",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 309,
+            "total": 309,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 3195,
+          "finishReason": "stop",
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "connection": "keep-alive",
+                "content-length": "955",
+                "content-type": "application/json; charset=utf-8",
+                "date": "Tue, 01 Dec 2026 09:41:08 GMT",
+                "msh-gid": "enterprise-tier-1",
+                "msh-org-id": "org-f97fea7aa87e47d1a61693e28b49769d",
+                "msh-project-id": "proj-69827b549b12480781ad029f0f17c52e",
+                "msh-request-id": "5426840e-ed6b-11f1-9eca-c66814ca83e1",
+                "msh-trace-mode": "on",
+                "msh-uid": "db69e2d9ssg6849jhna0",
+                "msh-usage-cache-write-tokens-1h": "0",
+                "msh-usage-cache-write-tokens-5m": "0",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=31536000; includeSubDomains",
+                "vary": "Origin",
+                "x-internal-adhoc-canary": "2185093174"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "contexts": "[1] 网关对单个客户端 IP 的调用上限为每分钟 200 次，超出后返回 429，并附带 Retry-After 头。",
+            "question": "单个客户端 IP 每分钟的调用上限是多少？"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('200');\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 309,
+          "total": 309,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "contexts": "[1] 网关对单个客户端 IP 的调用上限为每分钟 200 次，超出后返回 429，并附带 Retry-After 头。",
+          "question": "单个客户端 IP 每分钟的调用上限是多少？"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "connection": "keep-alive",
+              "content-length": "955",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 01 Dec 2026 09:41:08 GMT",
+              "msh-gid": "enterprise-tier-1",
+              "msh-org-id": "org-f97fea7aa87e47d1a61693e28b49769d",
+              "msh-project-id": "proj-69827b549b12480781ad029f0f17c52e",
+              "msh-request-id": "5426840e-ed6b-11f1-9eca-c66814ca83e1",
+              "msh-trace-mode": "on",
+              "msh-uid": "db69e2d9ssg6849jhna0",
+              "msh-usage-cache-write-tokens-1h": "0",
+              "msh-usage-cache-write-tokens-5m": "0",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=31536000; includeSubDomains",
+              "vary": "Origin",
+              "x-internal-adhoc-canary": "2185093174"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "incurredCost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('200');\n"
+              }
+            }
+          ]
+        },
+        "id": "c2692154-b122-43f4-a409-de22bc5cfc2a",
+        "latencyMs": 170,
+        "namedScores": {},
+        "prompt": {
+          "raw": "你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    [1] 召回服务超时为 200 毫秒，超时后降级为空结果，不报错.\n问题：\n    召回服务超时设置多少？\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "label": "prompt\\rag.txt: 你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    {{contexts}}\n问题：\n    {{question}}\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "config": {}
+        },
+        "promptId": "777897716337a1d0869268804ecc82d06f34868aafa0f5588342721b9c457bba",
+        "promptIdx": 1,
+        "provider": {
+          "id": "deepseek:deepseek-chat",
+          "label": ""
+        },
+        "response": {
+          "output": "召回服务超时设置为200毫秒。[1]",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 89,
+            "total": 89,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 170,
+          "finishReason": "stop",
+          "cost": 0,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-allow-credentials": "true",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 01 Dec 2026 09:33:14 GMT",
+                "eo-cache-status": "MISS",
+                "eo-log-uuid": "12701991632030540016",
+                "server": "openresty",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+                "x-content-type-options": "nosniff",
+                "x-ds-trace-id": "8f9be5d52145098841701282f47358e0"
+              }
+            }
+          },
+          "incurredCost": 0
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "contexts": "[1] 召回服务超时为 200 毫秒，超时后降级为空结果，不报错.",
+            "question": "召回服务超时设置多少？"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('200');\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 89,
+          "total": 89,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "contexts": "[1] 召回服务超时为 200 毫秒，超时后降级为空结果，不报错.",
+          "question": "召回服务超时设置多少？"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 01 Dec 2026 09:33:14 GMT",
+              "eo-cache-status": "MISS",
+              "eo-log-uuid": "12701991632030540016",
+              "server": "openresty",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+              "x-content-type-options": "nosniff",
+              "x-ds-trace-id": "8f9be5d52145098841701282f47358e0"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('200');\n"
+              }
+            }
+          ]
+        },
+        "id": "973697ec-534d-4198-9914-c5ec3e0ec068",
+        "latencyMs": 3571,
+        "namedScores": {},
+        "prompt": {
+          "raw": "你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    [1] 召回服务超时为 200 毫秒，超时后降级为空结果，不报错.\n问题：\n    召回服务超时设置多少？\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "label": "prompt\\rag.txt: 你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    {{contexts}}\n问题：\n    {{question}}\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "config": {}
+        },
+        "promptId": "777897716337a1d0869268804ecc82d06f34868aafa0f5588342721b9c457bba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "moonshot:kimi-k3.1-pro",
+          "label": ""
+        },
+        "response": {
+          "output": "Thinking: Kimi will respond in Chinese: one sentence with citation [1]. Material: recall service timeout 200ms, after timeout degrade empty. Question timeout setting. Answer \"召回服务超时设置为200毫秒。[1]\" Ensure one sentence.\n\n召回服务超时设置为 200 毫秒。[1]",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 227,
+            "total": 227,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 3571,
+          "finishReason": "stop",
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "connection": "keep-alive",
+                "content-length": "676",
+                "content-type": "application/json; charset=utf-8",
+                "date": "Tue, 01 Dec 2026 09:41:08 GMT",
+                "msh-context-cache-token-boosted-nvme": "0",
+                "msh-gid": "enterprise-tier-1",
+                "msh-org-id": "org-f97fea7aa87e47d1a61693e28b49769d",
+                "msh-project-id": "proj-69827b549b12480781ad029f0f17c52e",
+                "msh-request-id": "54420d90-ed6b-11f1-be7b-2ea48258442e",
+                "msh-trace-mode": "on",
+                "msh-uid": "db69e2d9ssg6849jhna0",
+                "msh-usage-cache-write-tokens-1h": "0",
+                "msh-usage-cache-write-tokens-5m": "0",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=31536000; includeSubDomains",
+                "vary": "Origin",
+                "x-internal-adhoc-canary": "3428576386"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "contexts": "[1] 召回服务超时为 200 毫秒，超时后降级为空结果，不报错.",
+            "question": "召回服务超时设置多少？"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('200');\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 227,
+          "total": 227,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "contexts": "[1] 召回服务超时为 200 毫秒，超时后降级为空结果，不报错.",
+          "question": "召回服务超时设置多少？"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "connection": "keep-alive",
+              "content-length": "676",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 01 Dec 2026 09:41:08 GMT",
+              "msh-context-cache-token-boosted-nvme": "0",
+              "msh-gid": "enterprise-tier-1",
+              "msh-org-id": "org-f97fea7aa87e47d1a61693e28b49769d",
+              "msh-project-id": "proj-69827b549b12480781ad029f0f17c52e",
+              "msh-request-id": "54420d90-ed6b-11f1-be7b-2ea48258442e",
+              "msh-trace-mode": "on",
+              "msh-uid": "db69e2d9ssg6849jhna0",
+              "msh-usage-cache-write-tokens-1h": "0",
+              "msh-usage-cache-write-tokens-5m": "0",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=31536000; includeSubDomains",
+              "vary": "Origin",
+              "x-internal-adhoc-canary": "3428576386"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "incurredCost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('3');\n"
+              }
+            }
+          ]
+        },
+        "id": "63edd04d-092d-4c04-883e-4b9d950f559b",
+        "latencyMs": 175,
+        "namedScores": {},
+        "prompt": {
+          "raw": "你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    [1] 重试上限固定为 3 次，任何情况下不得超过。\n问题：\n    重试上限是几次？\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "label": "prompt\\rag.txt: 你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    {{contexts}}\n问题：\n    {{question}}\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "config": {}
+        },
+        "promptId": "777897716337a1d0869268804ecc82d06f34868aafa0f5588342721b9c457bba",
+        "promptIdx": 1,
+        "provider": {
+          "id": "deepseek:deepseek-chat",
+          "label": ""
+        },
+        "response": {
+          "output": "重试上限是 3 次。[1]",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 80,
+            "total": 80,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 175,
+          "finishReason": "stop",
+          "cost": 0,
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "access-control-allow-credentials": "true",
+                "connection": "keep-alive",
+                "content-type": "application/json",
+                "date": "Tue, 01 Dec 2026 09:33:15 GMT",
+                "eo-cache-status": "MISS",
+                "eo-log-uuid": "6479401025727860953",
+                "server": "openresty",
+                "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+                "transfer-encoding": "chunked",
+                "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+                "x-content-type-options": "nosniff",
+                "x-ds-trace-id": "4d33583605a3b96f9157edc9145ce174"
+              }
+            }
+          },
+          "incurredCost": 0
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "contexts": "[1] 重试上限固定为 3 次，任何情况下不得超过。",
+            "question": "重试上限是几次？"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('3');\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 80,
+          "total": 80,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "contexts": "[1] 重试上限固定为 3 次，任何情况下不得超过。",
+          "question": "重试上限是几次？"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 01 Dec 2026 09:33:15 GMT",
+              "eo-cache-status": "MISS",
+              "eo-log-uuid": "6479401025727860953",
+              "server": "openresty",
+              "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding,origin, access-control-request-method, access-control-request-headers",
+              "x-content-type-options": "nosniff",
+              "x-ds-trace-id": "4d33583605a3b96f9157edc9145ce174"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Assertion passed",
+              "assertion": {
+                "type": "javascript",
+                "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('3');\n"
+              }
+            }
+          ]
+        },
+        "id": "3abf1ce9-9547-4c82-8f39-49bf1d4f0e30",
+        "latencyMs": 2937,
+        "namedScores": {},
+        "prompt": {
+          "raw": "你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    [1] 重试上限固定为 3 次，任何情况下不得超过。\n问题：\n    重试上限是几次？\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "label": "prompt\\rag.txt: 你是一个文档问答助手。只根据以下材料对问题进行回答，不要编造。\n材料：\n    {{contexts}}\n问题：\n    {{question}}\n回答(一句话，并在结尾注明依据的片段编号，如[1]):",
+          "config": {}
+        },
+        "promptId": "777897716337a1d0869268804ecc82d06f34868aafa0f5588342721b9c457bba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "moonshot:kimi-k3.1-pro",
+          "label": ""
+        },
+        "response": {
+          "output": "Thinking: 用户要求只根据材料回答问题，重试上限固定3次，任何情况不得超过。需要一句话，结尾注明[1]。直接回答。\n\n重试上限是 3 次，任何情况下不得超过。[1]",
+          "tokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 209,
+            "total": 209,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "total": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 0,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 0,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "cached": true,
+          "latencyMs": 2937,
+          "finishReason": "stop",
+          "guardrails": {
+            "flagged": false
+          },
+          "metadata": {
+            "http": {
+              "status": 200,
+              "statusText": "OK",
+              "headers": {
+                "connection": "keep-alive",
+                "content-length": "603",
+                "content-type": "application/json; charset=utf-8",
+                "date": "Tue, 01 Dec 2026 09:41:08 GMT",
+                "msh-context-cache-token-boosted-nvme": "0",
+                "msh-gid": "enterprise-tier-1",
+                "msh-org-id": "org-f97fea7aa87e47d1a61693e28b49769d",
+                "msh-project-id": "proj-69827b549b12480781ad029f0f17c52e",
+                "msh-request-id": "54420c98-ed6b-11f1-be7b-2ea48258442e",
+                "msh-trace-mode": "on",
+                "msh-uid": "db69e2d9ssg6849jhna0",
+                "msh-usage-cache-write-tokens-1h": "0",
+                "msh-usage-cache-write-tokens-5m": "0",
+                "set-cookie": "[REDACTED]",
+                "strict-transport-security": "max-age=31536000; includeSubDomains",
+                "vary": "Origin",
+                "x-internal-adhoc-canary": "64039730"
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "contexts": "[1] 重试上限固定为 3 次，任何情况下不得超过。",
+            "question": "重试上限是几次？"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('3');\n"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 209,
+          "total": 209,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "total": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "contexts": "[1] 重试上限固定为 3 次，任何情况下不得超过。",
+          "question": "重试上限是几次？"
+        },
+        "metadata": {
+          "http": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "connection": "keep-alive",
+              "content-length": "603",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 01 Dec 2026 09:41:08 GMT",
+              "msh-context-cache-token-boosted-nvme": "0",
+              "msh-gid": "enterprise-tier-1",
+              "msh-org-id": "org-f97fea7aa87e47d1a61693e28b49769d",
+              "msh-project-id": "proj-69827b549b12480781ad029f0f17c52e",
+              "msh-request-id": "54420c98-ed6b-11f1-be7b-2ea48258442e",
+              "msh-trace-mode": "on",
+              "msh-uid": "db69e2d9ssg6849jhna0",
+              "msh-usage-cache-write-tokens-1h": "0",
+              "msh-usage-cache-write-tokens-5m": "0",
+              "set-cookie": "[REDACTED]",
+              "strict-transport-security": "max-age=31536000; includeSubDomains",
+              "vary": "Origin",
+              "x-internal-adhoc-canary": "64039730"
+            }
+          },
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 6,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 0,
+        "completion": 0,
+        "cached": 1020,
+        "total": 1020,
+        "numRequests": 6,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        },
+        "incurredTokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        }
+      },
+      "durationMs": 211,
+      "evaluationDurationMs": 211,
+      "cacheHits": 6
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "最小验证：",
+    "prompts": [
+      "file://D:\\Python\\hanc-test\\experiments\\ragas\\promptfoo\\prompt\\rag.txt"
+    ],
+    "providers": [
+      {
+        "id": "moonshot:kimi-k3.1-pro",
+        "config": {
+          "apiBaseUrl": "https://api.moonshot.cn/v1",
+          "apiKeyEnvar": "[REDACTED]",
+          "reasoning_effort": "low"
+        }
+      },
+      {
+        "id": "deepseek:deepseek-chat",
+        "config": {
+          "apiBaseUrl": "https://api.deepseek.com/v1",
+          "apiKeyEnvar": "[REDACTED]"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "vars": {
+          "contexts": "[1] 网关对单个客户端 IP 的调用上限为每分钟 200 次，超出后返回 429，并附带 Retry-After 头。",
+          "question": "单个客户端 IP 每分钟的调用上限是多少？"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('200');\n"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "contexts": "[1] 召回服务超时为 200 毫秒，超时后降级为空结果，不报错.",
+          "question": "召回服务超时设置多少？"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('200');\n"
+          }
+        ]
+      },
+      {
+        "vars": {
+          "contexts": "[1] 重试上限固定为 3 次，任何情况下不得超过。",
+          "question": "重试上限是几次？"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "// 只取最后一个非空行作为最终答案\nconst lines = output.split('\\n').filter(l => l.trim());\nreturn (lines[lines.length - 1] || '').includes('3');\n"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "output.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "basePath": "D:\\Python\\hanc-test\\experiments\\ragas\\promptfoo"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.126.0",
+    "nodeVersion": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-01T09:58:56.676Z",
+    "evaluationCreatedAt": "2026-12-01T09:58:56.328Z"
+  },
+  "vars": [
+    "contexts",
+    "question"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 4,
+    "cache": true
+  }
+}

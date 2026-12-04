@@ -1,0 +1,48 @@
+description: 最小验证：
+prompts:
+  - file://prompt/rag.txt
+providers:
+  - id: moonshot:kimi-k3.1-pro
+    config:
+      apiBaseUrl: https://api.moonshot.cn/v1
+      apiKeyEnvar: MOONSHOT_API_KEY
+      reasoning_effort: low
+
+  - id: deepseek:deepseek-chat
+    config:
+      apiBaseUrl: https://api.deepseek.com/v1
+      apiKeyEnvar: DEEPSEEK_API_KEY
+
+tests:
+  - vars:
+      contexts: "[1] 网关对单个客户端 IP 的调用上限为每分钟 200 次，超出后返回 429，并附带 Retry-After 头。"
+      question: "单个客户端 IP 每分钟的调用上限是多少？"
+
+    assert:
+      - type: javascript
+        value: |
+          // 只取最后一个非空行作为最终答案
+          const lines = output.split('\n').filter(l => l.trim());
+          return (lines[lines.length - 1] || '').includes('200');
+
+
+  - vars:
+      contexts: "[1] 召回服务超时为 200 毫秒，超时后降级为空结果，不报错."
+      question: "召回服务超时设置多少？"
+
+    assert:
+      - type: javascript
+        value: |
+          // 只取最后一个非空行作为最终答案
+          const lines = output.split('\n').filter(l => l.trim());
+          return (lines[lines.length - 1] || '').includes('200');
+  - vars:
+      contexts: "[1] 重试上限固定为 3 次，任何情况下不得超过。"
+      question: "重试上限是几次？"
+
+    assert:
+      - type: javascript
+        value: |
+          // 只取最后一个非空行作为最终答案
+          const lines = output.split('\n').filter(l => l.trim());
+          return (lines[lines.length - 1] || '').includes('3');

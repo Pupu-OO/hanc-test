@@ -1,0 +1,82 @@
+# 门禁规则 v2（D10：改为 regression 集基线）
+#
+# 与 v1 的三处差别：
+#   1. sample.set 从 dev_set 改成 regression —— 门禁跑哪批题，基线就从哪批算（同源）
+#   2. 四个 RAGAS 阈值用 regression 实测重算（不再用 D9 的 30 条 all 集）
+#   3. 新增 meta.baseline_source / updated_at，标明每个数字的来源
+#
+# ⚠ D9 的历史数据带 3 条人工劣化（q10/q18/q25），它让 score 判据偏松约 0.33 分。
+#   本文件不再引用那批数据；`judge_scores_final.jsonl` 仅作 D8 校准留档。
+
+sample:
+  set: regression        # ← v1 写的是 dev_set，那是错的：门禁跑 regression，基线也要 regression
+  min_samples: 20
+
+metrics:
+  # ---- 核心指标 ----
+  - name: context_recall
+    role: core
+    baseline: 0.950      # regression 30 条实测
+    noise: 0.075       # bootstrap 区间半宽
+    threshold: 0.80     # 0.967 - 2*0.050 = 0.867 → floor → 0.86
+    action: block
+
+  - name: context_precision
+    role: core
+    baseline: 0.674
+    noise: 0.152
+    threshold: 0.36
+    action: block
+    # 能抓到的退化：47%（题间差异占主导，只能抓灾难性退化）
+    # 后续改进：改用配对差值判据
+
+  # ---- 参考指标：D7 结论是它对检索改善不敏感，只提醒不阻断 ----
+  - name: answer_relevancy
+    role: reference
+    baseline: 0.816
+    noise: 0.040
+    threshold: 0.73
+    action: warn
+
+  # ---- 饱和指标：regression 子集上 20/20 全 1.000，噪声为 0 ----
+  # 这不是 bug，是这批题恰好都答得忠实。连续阈值不可用，靠通过条数兜底。
+  - name: faithfulness
+    role: core
+    baseline: 1.000
+    noise: 0.000
+    threshold: null      # 噪声为 0 → 不设连续阈值
+    fallback: pass_count
+    action: warn    # 饱和：20/20 全 1.0，无法设连续阈值。不计入门禁，仅供观察
+
+  # ---- 兜底：整体质量下滑（条数判据抓不到「全部掉一档」）----
+  - name: score
+    role: guard
+    baseline: 4.800
+    noise: 0.300
+    threshold: 4.20
+    action: block
+
+pass_criteria:
+  score: ">= 4"
+  current_pass_count: 19
+  min_pass_count: 16
+
+pairwise:
+  enabled: true
+  require_length_matched: true
+  require_bidirectional: true
+  min_pairs: 12
+  max_flip_rate: 0.10
+  on_flip_exceed: warn
+
+meta:
+  judge_must_not_be: [1.5b]
+  cross_judge_compare: false
+  noise_estimated_at_n: 20
+  # ★ 新增：这组阈值的来源，半年后能查到「这个数怎么来的」
+  baseline_source: "regression_v1 / pipeline_deepseek_hybrid_regression.jsonl"
+  baseline_scores: ".cache/scores_regression_v1_hybrid_regression.jsonl"
+  baseline_judge_scores: ".cache/judge_scores_regression_v1.jsonl"
+  baseline_excludes: "不含人工劣化样本（D9 的 q10/q18/q25 已弃用）"
+  updated_at: "TODO"
+  supersedes: "gate_rules v1（基于 D9 all-30 集，含 3 条人工劣化）"

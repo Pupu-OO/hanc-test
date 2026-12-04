@@ -1,0 +1,8 @@
+{
+  "retrieval": "hybrid(rrf)",
+  "chunk_size": 300,
+  "top_k": 5,
+  "corpus_sha": "17888007fa897bb7",
+  "generated_at": "2026-12-02 17:41:39",
+  "n_samples": 60
+}
