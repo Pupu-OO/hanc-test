@@ -1,0 +1,55 @@
+# ---------- Python ----------
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---------- 编辑器 ----------
+.idea/
+.vscode/
+
+# ---------- 密钥（必须有）----------
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credential*
+
+# ---------- 可再生成的大产物 ----------
+# embedding 缓存（11 MB）与向量库（1.9 MB）
+experiments/rag/.cache/
+experiments/rag/.store/
+
+# 评测中间产物（pipeline / scores / judge_scores / meta）
+experiments/*/.cache/
+
+# 注意：下面这些**不**被忽略，必须进 git
+#   experiments/ragas/fixtures/     contexts fixture（CI 依赖它）
+#   experiments/ragas/split_v1.json 三层切分（门禁与样本纪律的依据）
+#   experiments/ragas/labels_human_*.jsonl  人工标注（校准证据）
+#   experiments/*/REPORT_*.md       报告
+
+# ---------- 临时脚本 ----------
+# temp.py 是随手跑的草稿，不进仓库
+experiments/ragas/temp.py
+*.tmp.py
+*.bak
+
+# ---------- 空模板（可由脚本再生成）----------
+experiments/ragas/labels_human_*_template.jsonl
+
+# ---------- promptfoo ----------
+**/promptfoo-output/
+**/node_modules/
+
+# ---------- 日志 ----------
+*.log
