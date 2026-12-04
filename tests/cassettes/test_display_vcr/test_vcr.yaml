@@ -1,0 +1,37 @@
+interactions:
+- request:
+    body: '{"model":"qwen2.5:1.5b","messages":[{"role":"user","content":"1+1 = ?"}],"temperature":0.0}'
+    headers:
+      accept:
+      - '*/*'
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '91'
+      content-type:
+      - application/json
+      host:
+      - localhost:11434
+      user-agent:
+      - python-httpx/0.28.1
+    method: POST
+    uri: http://localhost:11434/v1/chat/completions
+  response:
+    body:
+      string: '{"id":"chatcmpl-954","object":"chat.completion","created":1793351403,"model":"qwen2.5:1.5b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"1
+        + 1 equals 2."},"finish_reason":"stop"}],"usage":{"prompt_tokens":34,"prompt_tokens_details":{"cached_tokens":27},"completion_tokens":9,"total_tokens":43}}
+
+        '
+    headers:
+      content-length:
+      - '346'
+      content-type:
+      - application/json
+      date:
+      - Fri, 30 Oct 2026 09:10:03 GMT
+    status:
+      code: 200
+      message: OK
+version: 1

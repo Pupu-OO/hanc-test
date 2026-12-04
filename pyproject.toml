@@ -1,0 +1,43 @@
+[project]
+name = "hanc-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.5.9",
+    "httpx>=0.28.1",
+    "openai>=3.31.0",
+    "pydantic>=2.14.1",
+    "pyyaml>=6.0.3",
+]
+
+[project.scripts]
+hanc-test = "hanc_test:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.17.0",
+    "pytest-recording>=0.14.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.1",
+]
+[tool.pytest.ini_options]
+pythonpath = ["src"]          # src布局最常见的坑，加上它测试才能 import hanc_test
+testpaths = ["tests"]
+addopts = "-v --cov=hanc_test --cov-report=term-missing  --durations=5"
+markers = [
+    "integration: 需要真实服务，-m 'not integration' 跳过"
+]
+[tool.coverage.run]
+branch = true                 # 分支覆盖，if的两个方向都统计
+source = ["hanc_test"]
+
+[tool.coverage.report]
+show_missing = true
