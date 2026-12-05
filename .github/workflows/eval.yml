@@ -127,10 +127,11 @@ jobs:
 
       - name: 门禁判定（只卡 judge 分）
         run: |
-          uv run python experiments/ragas/gate_check.py \
+           uv run python experiments/ragas/gate_check.py \
             --mode regression \
             --rules experiments/ragas/gate_rules.yaml \
-            --scores experiments/ragas/.cache/judge_scores_nightly.jsonl
+            --scores experiments/ragas/.cache/judge_scores_pr.jsonl \
+            --baseline-scores experiments/ragas/baseline/judge_scores_regression_baseline.jsonl
 
       - name: 归档全量证据
         if: always()

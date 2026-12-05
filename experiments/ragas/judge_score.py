@@ -38,7 +38,8 @@ sys.path.insert(0, str(HERE))
 
 import eval_set                                    # noqa: E402
 from metrics import (NO_ANSWER_MARKERS, JudgeError, is_no_answer,  # noqa: E402
-                     judge_valid, reference_block, set_judge_model)
+                     judge_model_name, judge_valid, reference_block,
+                     set_judge_model)
 
 CACHE = HERE / ".cache"
 
@@ -366,15 +367,21 @@ def answer_sha(text: str) -> str:
     return hashlib.sha256((text or "").encode()).hexdigest()[:16]
 
 
-def score_reusable(old: dict | None, row: dict) -> bool:
+def score_reusable(old: dict | None, row: dict, provider: str = "deepseek") -> bool:
     """这条题的旧分数能不能复用。
 
-    四个条件缺一不可：
+    六个条件缺一不可：
         ① 缓存里有这条题
         ② 上次状态是 ok（invalid 说明 judge 上次失败了，要重试）
         ③ 有分数
         ④ **answer_sha 与当前答案一致**
         ⑤ **judge_prompt_sha 与当前 SCORE_PROMPT 一致**
+        ⑥ **judge_model 与当前判分模型一致**
+
+    为什么 ⑥ 必须有：
+        换 judge 模型但 prompt 文本不变时，④⑤ 都还能通过 →
+        旧模型的分数被悄悄复用，新分数里混着两种模型的判断标准。
+        实测：项目里 judge_scores 原本根本没记 judge_model，这个漏洞完全不可见。
 
     为什么 ④ 必须有：
         扩集时只新增题目，旧题答案不变 → 可以复用（省 30 次调用）。
@@ -391,7 +398,11 @@ def score_reusable(old: dict | None, row: dict) -> bool:
     if not old_sha or old_sha != answer_sha(row.get("answer") or ""):
         return False
     # ⑤ prompt 改过就必须重打，否则新规则不会生效
-    return old.get("judge_prompt_sha") == score_prompt_sha()
+    if old.get("judge_prompt_sha") != score_prompt_sha():
+        return False
+    # ⑥ 换 judge 模型就必须重打：不同模型的打分标准不可混用
+    #    兼容旧文件：老记录没有 judge_model → 视为需重打（安全侧）
+    return old.get("judge_model") == judge_model_name(provider)
 
 
 def run_score(rows: list[dict], provider: str, out: Path,
@@ -409,8 +420,8 @@ def run_score(rows: list[dict], provider: str, out: Path,
     elif out.exists() and force:
         print(f"--force-score：忽略 {out.name} 里的 {len(load_jsonl(out))} 条旧分数")
 
-    hit = [r for r in rows if score_reusable(cached.get(r["id"]), r)]
-    need = [r for r in rows if not score_reusable(cached.get(r["id"]), r)]
+    hit = [r for r in rows if score_reusable(cached.get(r["id"]), r, provider)]
+    need = [r for r in rows if not score_reusable(cached.get(r["id"]), r, provider)]
     changed = [r["id"] for r in need
                if r["id"] in cached
                and cached[r["id"]].get("answer_sha")
@@ -439,6 +450,7 @@ def run_score(rows: list[dict], provider: str, out: Path,
                 "answer_len": len(row.get("answer") or ""),
                 "answer_sha": answer_sha(row.get("answer") or ""),
                 "judge_prompt_sha": score_prompt_sha(),
+                "judge_model": judge_model_name(provider),
                 "status": "ok",
             })
             tag = "" if got.get("rule", "none") == "none" else f" [规则 {got['rule']}]"
@@ -447,7 +459,8 @@ def run_score(rows: list[dict], provider: str, out: Path,
             results.append({"id": row["id"], "mode": row.get("mode", ""),
                             "score": None, "status": "invalid", "reason": str(exc),
                             "answer_len": len(row.get("answer") or ""),
-                            "answer_sha": answer_sha(row.get("answer") or "")})
+                            "answer_sha": answer_sha(row.get("answer") or ""),
+                            "judge_model": judge_model_name()})
             print(f"  [{i}/{len(need)}] {row['id']:<5} INVALID  {str(exc)[:60]}")
 
     merged = {r["id"]: r for r in results}
@@ -826,10 +839,13 @@ def _selftest() -> int:
     check("同答案 sha 稳定", answer_sha("A") == sha_a)
     check("不同答案 sha 不同", answer_sha("B") != sha_a)
     check("无缓存 → 需重打", not score_reusable(None, r1))
-    # 注意：现在还要 prompt 指纹一致才算可复用
+    # 先把模型名钉住，避免自检去 import hanc_test.config
+    set_judge_model("deepseek-chat")
+    # 注意：现在要 答案 + prompt 指纹 + judge 模型 三者都一致才算可复用
     check("ok + 有分 + 答案和 prompt 指纹都一致 → 可复用",
           score_reusable({"status": "ok", "score": 4, "answer_sha": sha_a,
-                          "judge_prompt_sha": score_prompt_sha()}, r1))
+                          "judge_prompt_sha": score_prompt_sha(),
+                          "judge_model": judge_model_name("deepseek")}, r1))
     check("答案 sha 对不上 → 必须重打",
           not score_reusable({"status": "ok", "score": 4,
                               "answer_sha": answer_sha("旧"),
@@ -837,13 +853,27 @@ def _selftest() -> int:
     check("invalid 记录 → 要重试",
           not score_reusable({"status": "invalid", "score": None, "answer_sha": sha_a,
                               "judge_prompt_sha": score_prompt_sha()}, r1))
+    # ---- judge_model 也必须是缓存条件（换模型 → 旧分作废）
+    check("judge_model 一致 → 可复用",
+          score_reusable({"status": "ok", "score": 4, "answer_sha": sha_a,
+                          "judge_prompt_sha": score_prompt_sha(),
+                          "judge_model": judge_model_name("deepseek")}, r1))
+    check("judge_model 不同 → 必须重打",
+          not score_reusable({"status": "ok", "score": 4, "answer_sha": sha_a,
+                              "judge_prompt_sha": score_prompt_sha(),
+                              "judge_model": "某个别的模型"}, r1))
+    check("旧文件无 judge_model → 保守重打",
+          not score_reusable({"status": "ok", "score": 4, "answer_sha": sha_a,
+                              "judge_prompt_sha": score_prompt_sha()}, r1))
+
     check("旧文件无 answer_sha → 保守重打",
           not score_reusable({"status": "ok", "score": 4}, r1))
     # prompt 改过 → 必须重打（否则新规则不生效，且不报错）
     psha = score_prompt_sha()
     check("prompt 指纹与当前一致 → 可复用",
           score_reusable({"status": "ok", "score": 4, "answer_sha": sha_a,
-                          "judge_prompt_sha": psha}, r1))
+                          "judge_prompt_sha": psha,
+                          "judge_model": judge_model_name("deepseek")}, r1))
     check("prompt 指纹不同 → 必须重打",
           not score_reusable({"status": "ok", "score": 4, "answer_sha": sha_a,
                               "judge_prompt_sha": "deadbeef"}, r1))

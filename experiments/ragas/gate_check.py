@@ -10,7 +10,7 @@
 
 为什么要把"定规则"和"执行规则"分开
     如果脚本自己算阈值，就等于"看到结果再定标准"，那是 p-hacking。
-    规则写进 `gate_rules_v1.yaml`、提交进仓库、PR 里只读不写，
+    规则写进 `gate_rules.yaml`、提交进仓库、PR 里只读不写，
     这样"这次为什么被拦"才可复现、可追责。
 
 退出码（CI 靠它判断）
@@ -20,7 +20,7 @@
     软门禁（action: warn）不影响退出码，只在输出里标 ⚠。
 
 用法
-    python gate_check.py --rules gate_rules_v1.yaml \
+    python gate_check.py --rules gate_rules.yaml \
         --scores .cache/judge_scores_pr.jsonl \
         --pipeline .cache/pipeline_pr.jsonl
 
@@ -235,6 +235,135 @@ def evaluate(rules: dict, score_rows: list[dict],
     return {"checks": checks, "blocked": blocked, "warnings": warnings, "n": n}
 
 
+def bootstrap_diff_ci(diffs: list[float], n_boot: int = 2000,
+                      seed: int = 0, alpha: float = 0.05):
+    """配对差值的 bootstrap 均值置信区间，返回 (mean, lo, hi)。
+
+    为什么用配对差值而不是两批独立均值：
+        同一批题的两个版本相减，题目难度在差里抵消，
+        剩下的波动只来自「这次改动」和「judge 抖动」，
+        标准误通常比「题间差异」小一个量级。
+
+    为什么用 bootstrap 而不是 t 检验：
+        指标取值有界（0–1）且常出现并列（很多 1.000），
+        近似正态的假设不成立。bootstrap 不要求分布形状。
+    """
+    if not diffs:
+        return None, None, None
+    import random
+    rng = random.Random(seed)
+    n = len(diffs)
+    m = sum(diffs) / n
+    boots = []
+    for _ in range(n_boot):
+        s = 0.0
+        for _ in range(n):
+            s += diffs[rng.randrange(n)]
+        boots.append(s / n)
+    boots.sort()
+    lo = boots[max(0, int(alpha / 2 * n_boot))]
+    hi = boots[min(n_boot - 1, int((1 - alpha / 2) * n_boot) - 1)]
+    return m, lo, hi
+
+
+PAIRED_MIN_PAIRS = 8       # 少于 8 对，bootstrap CI 不稳，只记 skip
+
+
+def _model_guard(cur_rows: list[dict], base_rows: list[dict]) -> dict | None:
+    """基线与当前的 judge 模型是否可比。
+
+    为什么必须先校验：
+        配对差值的全部意义是「同一道题、同一个判分标准下的变化」。
+        如果 judge 换了模型，Δ 里就混进了「两个模型的打分尺度差异」，
+        此时报「显著下降」是错的 —— 可能是新模型整体更严。
+
+    返回 None 表示可比；否则返回一条 check（action=skip），配对判定直接跳过。
+    """
+    cur = {str(r.get("judge_model")) for r in cur_rows if r.get("judge_model")}
+    bas = {str(r.get("judge_model")) for r in base_rows if r.get("judge_model")}
+
+    if not bas:
+        return {"name": "配对·前置校验", "kind": "paired", "ok": True,
+                "action": "skip", "value": None, "threshold": None,
+                "detail": "基线没有 judge_model 字段（旧版产物），无法校验模型一致性"
+                          "；建议用当前 judge 重跑一次基线"}
+    if not cur:
+        return {"name": "配对·前置校验", "kind": "paired", "ok": True,
+                "action": "skip", "value": None, "threshold": None,
+                "detail": "当前产物没有 judge_model 字段，无法校验模型一致性"}
+    if cur != bas:
+        return {"name": "配对·前置校验", "kind": "paired", "ok": False,
+                "action": "warn", "value": None, "threshold": None,
+                "detail": f"judge 模型不同：基线 {sorted(bas)} vs 当前 {sorted(cur)}"
+                          f" → **差值不可比，已跳过配对判定**"
+                          f"（先用同一模型重跑基线）"}
+    return None
+
+
+def paired_checks(rules: dict, cur_rows: list[dict], base_rows: list[dict],
+                  score_file: bool) -> list[dict]:
+    """逐题配对差值判据。返回 check 列表。
+
+    参数 score_file：
+        True  = 处理 `score`（来自 judge_scores_*.jsonl）
+        False = 处理 RAGAS 指标（来自 scores_*.jsonl）
+
+    判定口径（关键）：
+        CI 上界 < 0  → 显著下降 → 按该指标的 action 处理（block / warn）
+        CI 下界 > 0  → 显著提升 → ✅（记录改善，不阻断）
+        CI 含 0      → 无显著变化 → ✅
+    """
+    out: list[dict] = []
+    if not base_rows:
+        return out
+    guard = _model_guard(cur_rows, base_rows)
+    if guard is not None:
+        return [guard]
+    bmap = {r["id"]: r for r in base_rows if r.get("id")}
+
+    for m in rules.get("metrics") or []:
+        name = m.get("name", "")
+        is_score = (name == "score")
+        if is_score != score_file:
+            continue
+
+        pairs = []
+        for r in cur_rows:
+            i = r.get("id")
+            if i is None or i not in bmap:
+                continue
+            cv, bv = r.get(name), bmap[i].get(name)
+            if cv is None or bv is None:
+                continue
+            pairs.append(float(cv) - float(bv))
+
+        if len(pairs) < PAIRED_MIN_PAIRS:
+            out.append({"name": f"配对·{name}", "kind": "paired", "ok": True,
+                        "action": "skip", "value": None, "threshold": 0.0,
+                        "detail": f"只有 {len(pairs)} 对可比样本"
+                                  f"（需 ≥{PAIRED_MIN_PAIRS}），跳过配对判定"})
+            continue
+
+        mean, lo, hi = bootstrap_diff_ci(pairs)
+        action = m.get("action", "block")
+        ok = hi >= 0.0                       # 上界不为负 = 没有显著下降
+        if hi < 0:
+            verdict = "显著下降"
+        elif lo > 0:
+            verdict = "显著提升"
+        else:
+            verdict = "无显著变化"
+        out.append({
+            "name": f"配对·{name}", "kind": "paired",
+            "ok": ok, "action": action, "value": mean, "threshold": 0.0,
+            "detail": f"Δ={mean:+.3f}，95% CI [{lo:+.3f}, {hi:+.3f}]，"
+                      f"n={len(pairs)} 对 → {verdict}"
+                      + ("；**题目难度已抵消，这是本次改动造成的真实变化**"
+                         if action == "block" else ""),
+        })
+    return out
+
+
 def render(result: dict, mode: str = "regression") -> str:
     L: list[str] = []
     add = L.append
@@ -290,6 +419,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="RAGAS 四指标文件（run.py 产出，与 --scores 分开）")
     ap.add_argument("--pairs", default="")
     ap.add_argument("--pipeline", default="", help="仅用于校验样本量是否对得上")
+    # ↓ 配对差值判据：传入**基线版本**的产物，就能算「同一道题掉了多少」
+    ap.add_argument("--baseline-scores", default="",
+                    help="基线版本的 judge_scores（配 --scores 用）")
+    ap.add_argument("--baseline-metrics", default="",
+                    help="基线版本的 RAGAS scores（配 --metrics 用）")
     args = ap.parse_args(argv)
 
     rules_p, scores_p = Path(args.rules), Path(args.scores)
@@ -312,6 +446,26 @@ def main(argv: list[str] | None = None) -> int:
             print(f"⚠ 管道 {n_pipe} 条 vs 分数 {len(scores)} 条，不一致", file=sys.stderr)
 
     result = evaluate(rules, scores, pairs, metric_rows)
+
+    # ---- 配对差值判据（可选）：把「有没有退化」和「离基线多远」分开问
+    base_scores = (load_rows(Path(args.baseline_scores))
+                   if args.baseline_scores and Path(args.baseline_scores).is_file() else None)
+    base_metrics = (load_rows(Path(args.baseline_metrics))
+                    if args.baseline_metrics and Path(args.baseline_metrics).is_file() else None)
+    extra: list[dict] = []
+    if base_scores:
+        extra += paired_checks(rules, scores, base_scores, score_file=True)
+    if base_metrics and metric_rows:
+        extra += paired_checks(rules, metric_rows, base_metrics, score_file=False)
+    if extra:
+        result["checks"] = result["checks"] + extra
+        # 配对判据里 action=block 且 ok=False 的，也算阻断
+        result["blocked"] = result["blocked"] or any(
+            (not c["ok"]) and c["action"] == "block" for c in extra)
+    elif args.baseline_scores or args.baseline_metrics:
+        result["warnings"].append(
+            "传了 --baseline-* 但没算出配对判据：检查基线与当前是否为同一批 id")
+
     print(render(result, args.mode))
 
     if args.mode == "fault":
@@ -335,6 +489,67 @@ def _selftest() -> int:
         else:
             fail += 1
             print(f"  [FAIL] {name}")
+
+    # ---- 配对差值
+    import random as _rnd
+    _rng = _rnd.Random(7)
+    same = [0.0] * 12                                  # 完全相同 → CI 含 0
+    drop = [-0.30] * 12                                # 稳定下降
+    noisy = [(-1) ** i * 0.02 for i in range(12)]       # 噪声，均值≈0
+
+    m1, lo1, hi1 = bootstrap_diff_ci(same)
+    check("配对：全等 → 均值 0", abs(m1) < 1e-9)
+    check("配对：全等 → CI 含 0", lo1 <= 0 <= hi1)
+
+    m2, lo2, hi2 = bootstrap_diff_ci(drop)
+    check("配对：稳定下降 → 均值 -0.30", abs(m2 + 0.30) < 1e-9)
+    check("配对：稳定下降 → 上界 < 0（显著）", hi2 < 0)
+
+    m3, lo3, hi3 = bootstrap_diff_ci(noisy)
+    check("配对：纯噪声 → CI 含 0", lo3 <= 0 <= hi3)
+    check("配对：空输入 → (None,None,None)",
+          bootstrap_diff_ci([]) == (None, None, None))
+
+    # 样本量不足 → skip
+    _rules = {"metrics": [{"name": "context_precision", "action": "block"}]}
+    _cur = [{"id": f"q{i:02d}", "context_precision": 0.5,
+             "judge_model": "deepseek-chat"} for i in range(1, 5)]
+    _base = [{"id": f"q{i:02d}", "context_precision": 0.9,
+              "judge_model": "deepseek-chat"} for i in range(1, 5)]
+    _pc = paired_checks(_rules, _cur, _base, score_file=False)
+    check("配对：对子不足 → skip", _pc and _pc[0]["action"] == "skip")
+
+    # 够 8 对且显著下降 → ok=False
+    _cur = [{"id": f"q{i:02d}", "context_precision": 0.5,
+             "judge_model": "deepseek-chat"} for i in range(1, 13)]
+    _base = [{"id": f"q{i:02d}", "context_precision": 0.9,
+              "judge_model": "deepseek-chat"} for i in range(1, 13)]
+    _pc = paired_checks(_rules, _cur, _base, score_file=False)
+    check("配对：显著下降 → 判为不通过", _pc and _pc[0]["ok"] is False)
+    check("配对：说明里带 CI", _pc and "95% CI" in _pc[0]["detail"])
+
+    # ---- 配对前置校验：judge 模型必须一致
+    _base_ok = [{"id": f"q{i:02d}", "context_precision": 0.9,
+                 "judge_model": "deepseek-chat"} for i in range(1, 13)]
+    _cur_ok = [{"id": f"q{i:02d}", "context_precision": 0.5,
+                "judge_model": "deepseek-chat"} for i in range(1, 13)]
+    _cur_bad = [{"id": f"q{i:02d}", "context_precision": 0.5,
+                 "judge_model": "kimi"} for i in range(1, 13)]
+
+    _g = paired_checks(_rules, _cur_ok, _base_ok, score_file=False)
+    check("配对：模型一致 → 正常判定（不是前置校验）",
+          _g and _g[0]["name"] != "配对·前置校验")
+
+    _g = paired_checks(_rules, _cur_bad, _base_ok, score_file=False)
+    check("配对：模型不同 → 只出前置校验",
+          len(_g) == 1 and _g[0]["name"] == "配对·前置校验")
+    check("配对：模型不同 → 跳过而非判退化",
+          _g[0]["action"] == "warn" and "不可比" in _g[0]["detail"])
+
+    _base_old = [{"id": f"q{i:02d}", "context_precision": 0.9} for i in range(1, 13)]
+    _g = paired_checks(_rules, _cur_ok, _base_old, score_file=False)
+    check("配对：基线无 judge_model → 跳过并提示重跑",
+          _g and _g[0]["action"] == "skip" and "重跑" in _g[0]["detail"])
 
     base_rules = {
         "metrics": [{"name": "context_recall", "baseline": 0.944,
