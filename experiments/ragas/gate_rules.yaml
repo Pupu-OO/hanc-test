@@ -33,9 +33,9 @@ metrics:
   # ---- 参考指标：D7 结论是它对检索改善不敏感，只提醒不阻断 ----
   - name: answer_relevancy
     role: reference
-    baseline: 0.816
-    noise: 0.040
-    threshold: 0.73
+    baseline: 0.813
+    noise: 0.036
+    threshold: 0.74
     action: warn
 
   # ---- 饱和指标：regression 子集上 20/20 全 1.000，噪声为 0 ----

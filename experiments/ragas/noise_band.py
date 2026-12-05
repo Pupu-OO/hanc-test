@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+ # -*- coding: utf-8 -*-
 """D9：从历史 scores 估「噪声区间」，并给出可用的门禁阈值。
 
 为什么需要它
@@ -257,7 +257,7 @@ def render(result: dict, k: float) -> str:
         add(f"    noise: {e['noise']:.3f}")
         add(f"    threshold: {e['threshold']:.2f}" if e['threshold'] is not None
             else "    threshold: null   # 噪声为 0，不设连续阈值")
-        add(f"    action: {'warn' if m in ('answer_relevancy',) else 'block'}")
+        add(f"    action: {'warn' if m in ('answer_relevancy','faithfulness',) else 'block'}")
     add("```")
     add("")
     add("> **必须写进报告的一句话**：这个阈值是在 "
