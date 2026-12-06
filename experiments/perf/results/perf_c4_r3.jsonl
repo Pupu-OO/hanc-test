@@ -1,0 +1,16 @@
+{"status": 200, "err": null, "ttft": 0.3843228999758139, "tpot": 0.006205180219814673, "n_tok": 183, "e2e": 1.5136656999820843, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.41984559991396964, "tpot": 0.005390794444714247, "n_tok": 163, "e2e": 1.2931542999576777, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.26657950005028397, "tpot": 0.006476163189926762, "n_tok": 164, "e2e": 1.3221941000083461, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.46262680005747825, "tpot": 0.006040174093029892, "n_tok": 194, "e2e": 1.6283804000122473, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.34886559995356947, "tpot": 0.005917822641215094, "n_tok": 160, "e2e": 1.2897993999067694, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.2625943999737501, "tpot": 0.005706647561476906, "n_tok": 165, "e2e": 1.1984846000559628, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.31014249997679144, "tpot": 0.006490471590950619, "n_tok": 177, "e2e": 1.4524654999841005, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.40342600003350526, "tpot": 0.006146035256395594, "n_tok": 157, "e2e": 1.362207500031218, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.26855839998461306, "tpot": 0.006422622727272524, "n_tok": 199, "e2e": 1.5402376999845728, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.2939482999499887, "tpot": 0.006406545999925584, "n_tok": 151, "e2e": 1.2549301999388263, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.2651486999820918, "tpot": 0.005250598734268282, "n_tok": 159, "e2e": 1.0947432999964803, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.9117638000752777, "tpot": 0.006401120224611812, "n_tok": 179, "e2e": 2.0511632000561804, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.32862619997467846, "tpot": 0.006227815300455225, "n_tok": 184, "e2e": 1.4683163999579847, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.40882929996587336, "tpot": 0.006936824500444345, "n_tok": 201, "e2e": 1.7961942000547424, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.262931999983266, "tpot": 0.0059088828878845765, "n_tok": 188, "e2e": 1.3678931000176817, "concurrency": 4, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.8603520999895409, "tpot": 0.006538100571238569, "n_tok": 176, "e2e": 2.0045196999562904, "concurrency": 4, "model": "deepseek-chat"}

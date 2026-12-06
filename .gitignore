@@ -53,3 +53,5 @@ experiments/ragas/labels_human_*_template.jsonl
 
 # ---------- 日志 ----------
 *.log
+
+experiments/*/.cache_*/

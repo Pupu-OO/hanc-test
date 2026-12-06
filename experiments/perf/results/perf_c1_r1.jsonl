@@ -1,0 +1,12 @@
+{"status": 200, "err": null, "ttft": 0.34073040005750954, "tpot": 0.005144373684092179, "n_tok": 191, "e2e": 1.3181614000350237, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.3807636999990791, "tpot": 0.0056611901839075185, "n_tok": 164, "e2e": 1.3035376999760047, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.7367360999342054, "tpot": 0.006357054301207104, "n_tok": 187, "e2e": 1.9191481999587268, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.6141571999760345, "tpot": 0.005899985431113731, "n_tok": 152, "e2e": 1.5050550000742078, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.3007502999389544, "tpot": 0.005117350877453274, "n_tok": 172, "e2e": 1.1758172999834642, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.42207329999655485, "tpot": 0.005603869186394827, "n_tok": 173, "e2e": 1.385938800056465, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.5006743000121787, "tpot": 0.007593665306050913, "n_tok": 148, "e2e": 1.616943100001663, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.660831099958159, "tpot": 0.007257640000170795, "n_tok": 161, "e2e": 1.8220534999854863, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.42540860001463443, "tpot": 0.005898471764864071, "n_tok": 171, "e2e": 1.4281488000415266, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.25353380001615733, "tpot": 0.005603419459500426, "n_tok": 186, "e2e": 1.290166400023736, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.6621581999352202, "tpot": 0.006073122387995193, "n_tok": 135, "e2e": 1.475956599926576, "concurrency": 1, "model": "deepseek-chat"}
+{"status": 200, "err": null, "ttft": 0.8427496000658721, "tpot": 0.005520768571378929, "n_tok": 176, "e2e": 1.8088841000571847, "concurrency": 1, "model": "deepseek-chat"}

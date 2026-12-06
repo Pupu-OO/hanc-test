@@ -1,0 +1,13 @@
+{
+  "label": "c16_r2",
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "concurrency": 16,
+  "n": 64,
+  "cold": false,
+  "round": 2,
+  "wall": 7.6453394999261945,
+  "max_tokens": 400,
+  "rtt_p50": 0.10383100004401058,
+  "at": "2026-12-06T14:25:41"
+}

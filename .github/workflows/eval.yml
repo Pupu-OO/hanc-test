@@ -130,7 +130,7 @@ jobs:
            uv run python experiments/ragas/gate_check.py \
             --mode regression \
             --rules experiments/ragas/gate_rules.yaml \
-            --scores experiments/ragas/.cache/judge_scores_pr.jsonl \
+            --scores experiments/ragas/.cache/judge_scores_nightly.jsonl \
             --baseline-scores experiments/ragas/baseline/judge_scores_regression_baseline.jsonl
 
       - name: 归档全量证据
