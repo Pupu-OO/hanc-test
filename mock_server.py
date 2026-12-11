@@ -1,5 +1,34 @@
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
+# FAKE_REPLY_ds ={
+#     "id":"2dbac535-d244-4c55-ba35-98fbee4b6c42",
+#     "object":"chat.completion","created":1796812948,
+#     "model":"deepseek-flash",
+#     "choices":[{
+#         "index":0,
+#         "message":{
+#             "role":"assistant",
+#             "content":"2",
+#             "reasoning_content":"We need answer simple. Need maybe just 2. "
+#         },
+#         "logprobs":null,
+#         "finish_reason":"stop"
+#     }
+#     ],
+#     "usage":{
+#         "prompt_tokens":34,
+#         "completion_tokens":14,
+#         "total_tokens":48,
+#         "prompt_tokens_details":{
+#             "cached_tokens":0
+#         },
+#         "completion_tokens_details":{
+#             "reasoning_tokens":12
+#         },
+#         "prompt_cache_hit_tokens":0,
+#         "prompt_cache_miss_tokens":34},
+#     "system_fingerprint":"bc19ba97cbe016479903222bb1578db6"
+# }
 
 FAKE_REPLY = {
     "id":"chatcmpl-6ad1a69122a6aa17afb667778",

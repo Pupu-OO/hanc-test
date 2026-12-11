@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -220,8 +221,40 @@ def _suffix(subset: str = "all") -> str:
     return "" if subset in ("", "all") else f"_{subset}"
 
 
-def pipeline_path(provider: str, subset: str = "all") -> Path:
-    return CACHE / f"pipeline_{provider}_{RETRIEVAL}{_suffix(subset)}.jsonl"
+def prompt_tag() -> str:
+    """外部 prompt 的指纹后缀；内置 prompt 返回空串。
+
+    为什么内置 prompt 不加后缀：
+        CI 与历史产物都按 `pipeline_deepseek_hybrid_regression.jsonl` 找文件，
+        给内置 prompt 也加指纹会让所有既有文件失效、CI 全部找不到文件。
+
+    为什么外部 prompt 必须加：
+        `--label base` 和 `--label demo` 的区别**只在 prompt**，
+        而 pipeline 复用只看 id → demo 会白拿 base 的答案，演示直接失效。
+    """
+    path = os.environ.get("HANC_RAG_PROMPT_FILE")
+    if not path:
+        return ""
+    try:
+        import hashlib
+        # **直接读文件**算指纹，不用 rag.RAG_PROMPT。
+        # 原因：调用方（如 evaluate.py 的父进程）import run 时已经把内置 prompt
+        # 固化在 rag 模块里了，那时 HANC_RAG_PROMPT_FILE 还没设 → rag.RAG_PROMPT
+        # 仍是内置那份 → 算出来的指纹和子进程看到的不一致，导致
+        # "子进程写 a1b2c3d4 文件、父进程去找无指纹的基线文件"。
+        # strip() 后再算：只差首尾空白的两份 prompt 语义相同。
+        text = Path(path).read_text(encoding="utf-8")
+        digest = hashlib.sha256(text.strip().encode("utf-8")).hexdigest()[:8]
+        return f"_{digest}"
+    except Exception:
+        # 读不到就没法算指纹：用 unknown 隔离，也绝不复用基线答案
+        return "_unknown"
+
+
+def pipeline_path(provider: str, subset: str = "all", tag: str | None = None) -> Path:
+    """tag 为空时保持旧文件名（CI 兼容）；外部 prompt 由 prompt_tag() 给后缀。"""
+    tag = prompt_tag() if tag is None else tag
+    return CACHE / f"pipeline_{provider}{tag}_{RETRIEVAL}{_suffix(subset)}.jsonl"
 
 
 def scores_path(label: str, subset: str = "all") -> Path:
@@ -553,6 +586,9 @@ def main(argv: list[str] | None = None) -> int:
         "chunk_size": CHUNK_SIZE,
         "top_k": TOP_K,
         "n_samples": len(scored),
+        # 这批答案是哪版 prompt 产的 —— 没有这个字段就无法判断是否可比
+        "prompt_file": os.environ.get("HANC_RAG_PROMPT_FILE") or "内置（rag.py）",
+        "prompt_tag": prompt_tag() or "内置",
     }
     meta_path(label, args.subset).write_text(
         json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -597,8 +633,47 @@ def _selftest() -> int:
     # 路径后缀
     check("all 不加后缀", _suffix("all") == "" and _suffix("") == "")
     check("非 all 加后缀", _suffix("pr20") == "_pr20")
-    check("pr20 与全量路径不同",
-          pipeline_path("deepseek", "pr20") != pipeline_path("deepseek", "all"))
+    check("pipeline_path 按 subset 区分",
+          pipeline_path("deepseek", "pr20", "") != pipeline_path("deepseek", "all", ""))
+    # 显式给 tag：外部 prompt 必须和内置的落到不同文件
+    check("外部 prompt 与内置 prompt 的 pipeline 不同",
+          pipeline_path("deepseek", "regression", "_abcd1234")
+          != pipeline_path("deepseek", "regression", ""))
+    check("tag 为空时文件名保持旧格式",
+          pipeline_path("deepseek", "regression", "").name
+          == "pipeline_deepseek_hybrid_regression.jsonl")
+    check("不同 tag → 不同文件",
+          pipeline_path("deepseek", "regression", "_aaaa")
+          != pipeline_path("deepseek", "regression", "_bbbb"))
+    # 只差首尾空白的两份 prompt 应算出同一个 tag
+    import hashlib as _h
+    a = _h.sha256("abc".strip().encode()).hexdigest()[:8]
+    b = _h.sha256("  abc\n".strip().encode()).hexdigest()[:8]
+    check("首尾空白不影响指纹", a == b)
+
+    # 指纹必须只由「文件内容」决定 —— 与当前进程里 rag.RAG_PROMPT 是否被覆盖无关
+    import os as _os
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False,
+                                     encoding="utf-8") as fh:
+        fh.write("资料：\n{context}\n\n问题：{question}\n")
+        tmp = fh.name
+    try:
+        old_env = _os.environ.get("HANC_RAG_PROMPT_FILE")
+        _os.environ["HANC_RAG_PROMPT_FILE"] = tmp
+        tag_a = prompt_tag()
+        _os.environ["HANC_RAG_PROMPT_FILE"] = tmp
+        tag_b = prompt_tag()
+        check("同一文件两次调用指纹相同", tag_a == tag_b and tag_a.startswith("_"))
+        check("指纹长度固定（_ + 8 位）", len(tag_a) == 9)
+        _os.environ["HANC_RAG_PROMPT_FILE"] = str(Path(tmp).parent / "no_such.txt")
+        check("文件不存在时返回 _unknown", prompt_tag() == "_unknown")
+        if old_env is None:
+            del _os.environ["HANC_RAG_PROMPT_FILE"]
+        else:
+            _os.environ["HANC_RAG_PROMPT_FILE"] = old_env
+    finally:
+        _os.unlink(tmp)
 
     # 子集
     if not SPLIT_FILE.is_file():
