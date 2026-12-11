@@ -2,7 +2,8 @@
 
 多厂商 LLM 命令行客户端，带指数退避重试；测试通过进程内假传输层模拟服务端，无需任何外部进程。
 
-在这个客户端之上搭了一套 **RAG 评测与门禁**（D4–D10）：60 条题的评测集、三层切分、RAGAS 四指标、LLM-as-judge 校准、阈值反推、CI 门禁。
+在这个客户端之上搭了一套 **RAG 评测与门禁**：：60 条题的评测集、三层切分、RAGAS 四指标、LLM-as-judge 校准、
++ 阈值反推、CI 门禁、性能与安全验证，最后收成**一条命令**跑完并出报告
 
 ## 功能特性
 - 支持 kimi / deepseek / openai / ollama 多个后端，同一套接口
@@ -56,14 +57,15 @@ uv run ruff check . --fix && uv run ruff format
 
 ```plaintext
 experiments/
-  rag/                       D6 最小 RAG（语料、分块、检索、生成）
+  rag/                       最小 RAG（语料、分块、检索、生成）
     corpus.py                24 篇语料，内建 5 类检索陷阱
     embed.py                 embedding（ollama nomic-embed-text + 本地缓存）
     hybrid.py                BM25 + 向量，RRF 融合
-  ragas/                     D7–D10 评测工具链
+  ragas/                     评测工具链
     eval_set.py              60 条评测集（30 基础 + 30 扩集）
     eval_set_extra.py        扩集的 30 条（由 expand_eval_set.py 生成，勿手改）
     expand_eval_set.py       扩集 + 去重 + 三层切分（split_v1.json 的唯一生成者）
+    evaluate.py              可复现评测CLI:一条命令跑完：管道 → RAGAS 四指标 → judge → 门禁 → Markdown
     run.py                   跑管道 + RAGAS 四指标（支持 --subset）
     metrics.py               四指标实现 + judge 调用 + token 预算
     judge_score.py           judge 1–5 分（pointwise）+ 校准报告
@@ -77,9 +79,12 @@ experiments/
     make_fault_set.py        造「编造」样本（负对照用）
     replay_gate.py           历史版本回放验证
     fixtures/                ★ 预生成 contexts（进 git，CI 用）
+    baseline/                配对差值对比基线
+    prompts/                 prompt外置成文件 
+    promptfoo/               yaml断言
     split_v1.json            ★ 三层切分（由 expand_eval_set.py 生成）
     labels_human_*.jsonl     人工标注（校准用）
-  eval/                      D5 评测框架（判分维度、一致性）
+  eval/                      评测框架（判分维度、一致性）
 tests/                       pytest（客户端 / CLI / 配置 / 契约）
 .github/workflows/eval.yml   CI：PR 快套件 + 夜间全量
 ```
@@ -221,6 +226,29 @@ uv run python experiments/ragas/gate_check.py --mode regression `
 # 7. 灵敏度表（报告用）
 uv run python experiments/ragas/gate_sensitivity.py --rules experiments/ragas/gate_rules.yaml
 ```
+## 评测口径（读数字前先看这里）
+
+
+| 项                                  | 事实                                                         | 对结论的影响                                                            |
+|-------------------------------------| ------------------------------------------------------------ |-------------------------------------------------------------------------|
+| **生成与判分走云端**                | DeepSeek API（`api.deepseek.com`），不是本地推理             | 结果受网络与限流影响；离线不可复现，靠 `.cache` 固化快照                |
+| **生成用的模型是 `deepseek-flash`** | 由 `src/hanc_test/config.py` 决定                            | 与性能测试用的 `deepseek-chat` **不是同一个模型**，两组数字不能混着引用 |
+| **本地模型只有 `qwen2.5:1.5b`**     | ollama，仅用于 embedding 与冒烟测试                          | **任何质量结论都不来自本地模型**；1.5B 的判定不可信，judge 必须走云端   |
+| **性能数字的硬件前提**              | 单机 → 云端 API、RTT 104 ms、并发 1 / 4 / 16                 | 这是**端到端观测延迟**，不是本地推理性能；换网络或换机器必须重测        |
+| **成本按空闲时段单价**              | 输入 ¥1–2 / 百万、输出 ¥4–8 / 百万，缓存命中 ¥0.02–0.04 / 百万 | 高峰时段翻倍；命中与未命中差 50 倍，必须分开计价                        |
+
+
+### 三条最容易误读的
+
+1. **评测的生成模型是 `deepseek-flash`，性能测的是 `deepseek-chat`**
+   —— 拿 TTFT 去解释后续的质量结论是错的。
+
+2. **本地 1.5B 只验证过管道通不通**
+   —— 它的分数（judge 用 1.5B 时）明确标注"仅验证管道"，不能当质量结论。
+
+3. **性能数字是"客户端 → 云端 API"的端到端观测**
+   —— 其中网络 RTT 占 21%–29%（D11 实测 104 ms）。
+   这不是模型推理速度，换网络必须重测。
 
 ## 已知限制
 

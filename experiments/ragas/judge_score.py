@@ -460,7 +460,7 @@ def run_score(rows: list[dict], provider: str, out: Path,
                             "score": None, "status": "invalid", "reason": str(exc),
                             "answer_len": len(row.get("answer") or ""),
                             "answer_sha": answer_sha(row.get("answer") or ""),
-                            "judge_model": judge_model_name()})
+                            "judge_model": judge_model_name(provider)})
             print(f"  [{i}/{len(need)}] {row['id']:<5} INVALID  {str(exc)[:60]}")
 
     merged = {r["id"]: r for r in results}

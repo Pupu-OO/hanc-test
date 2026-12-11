@@ -29,6 +29,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -50,7 +51,21 @@ RAG_PROMPT = """你只能依据下面提供的资料回答，不得使用资料�
 1. 只依据资料作答；资料里没有的信息，直接回答「资料未提及」
 2. 每个结论后面用 [编号] 标注来自哪一条资料
 3. 不要补充资料以外的事实，不要推测数字
-4. 回答控制在 200 字以内"""
+4. 回答控制在 3 句以内"""
+
+# 允许用外部文件覆盖 RAG_PROMPT（D13 的「改一句 prompt → 门禁拦住」演示）
+# 只认环境变量，不做隐式查找 —— 否则"为什么这次跑的结果不一样"会很难查
+_PROMPT_OVERRIDE = os.environ.get("HANC_RAG_PROMPT_FILE")
+if _PROMPT_OVERRIDE:
+    _p = Path(_PROMPT_OVERRIDE)
+    if not _p.is_file():
+        raise SystemExit(f"HANC_RAG_PROMPT_FILE 指向的文件不存在：{_p}")
+    _text = _p.read_text(encoding="utf-8")
+    if "{context}" not in _text or "{question}" not in _text:
+        raise SystemExit(
+            f"prompt 文件缺少必需的占位符（需同时含 {{context}} 与 {{question}}）：{_p}")
+    RAG_PROMPT = _text
+    print(f"⚠ 已用外部 prompt 覆盖内置 RAG_PROMPT：{_p}")
 
 
 def collection_name(chunk_size: int, model: str) -> str:
@@ -62,7 +77,7 @@ def collection_name(chunk_size: int, model: str) -> str:
 def build(chunk_size: int = 300, model: str = DEFAULT_MODEL,
           backend: str = "auto", force: bool = False) -> dict:
     name = collection_name(chunk_size, model)
-    store = open_store(name, backend)#创建了一个持久客户端和一个向量库
+    store = open_store(name, backend)
 
     if store.count() and not force:
         print(f"集合 {name} 已有 {store.count()} 条，跳过（要重建加 --force）")
@@ -97,11 +112,11 @@ def retrieve(question: str, k: int = 5, chunk_size: int = 300,
     if not store.count():
         raise SystemExit(f"集合为空，先跑 build（chunk_size={chunk_size}）")
     qvec = embed_one(question, model)
-    return store.query(qvec, k) #根据向量查询，返回最相关的5条答案
+    return store.query(qvec, k)
 
 
 # --------------------------------------------------------------------------- 生成
-def _chat(provider_name: str, prompt: str,max_tokens:int) -> str:
+def _chat(provider_name: str, prompt: str) -> str:
     """调用生成模型。1.5B 只用于验证管道，结论请用云端模型。"""
     try:
         from hanc_test.client import chat_full
@@ -111,19 +126,26 @@ def _chat(provider_name: str, prompt: str,max_tokens:int) -> str:
             "无法导入 hanc_test。请在项目根目录用 `uv run python ...` 运行，"
             "或只做检索：`rag.py query \"...\"`")
     model, _attempts = chat_full(get_provider(provider_name), prompt,
-                           backoff=0.5, jitter=0.1, temperature=0.0,
-                           max_tokens=max_tokens)     # 限长：能答完即可，避免小模型啰嗦
-    text = model.text or ""
-    if not text.strip():
-        raise RuntimeError(
-            f"模型返回空内容（finish_reason={model.choices[0].finish_reason!r}，usage={model.usage.total_tokens}）。\n"
-            f"  最常见原因：max_tokens={model.usage.total_tokens} 被推理过程或截断吃光。\n"
-            # f"  排查：python experiments/rag/diagnose_empty.py --provider {provider_name}"
-        )
+                                 backoff=0.5, jitter=0.1, temperature=0.0,
+                                 max_tokens=200)     # 限长：能答完即可，避免小模型啰嗦
+    text = (model.text or "").strip()
+
+    # 空回答必须重试一次：deepseek-flash 是**推理模型**，200 token 可能全花在思考上，
+    # content 返回空串。空串混进评测会被 judge 判 invalid，
+    # 表现出来像"质量下降"，其实是"没生成"—— 两者结论完全不同。
+    if not text:
+        model, _attempts = chat_full(get_provider(provider_name), prompt,
+                                     backoff=0.5, jitter=0.1, temperature=0.0,
+                                     max_tokens=1200)
+        text = (model.text or "").strip()
+        if not text:
+            raise SystemExit(
+                "生成端连续两次返回空 content（推理模型把 max_tokens 花在了思考上）。"
+                "请换非推理模型，或调大 max_tokens 后重跑。")
     return text
 
 
-def answer(question: str, hits: list[dict], provider_name: str,maxtokens=1000) -> str:
+def answer(question: str, hits: list[dict], provider_name: str) -> str:
     # 入库时 text 的首行就是标题，所以后端不返回 title 也能拼出可读的引用
     def _title(h: dict) -> str:
         return h.get("title") or h["text"].split("\n", 1)[0]
@@ -132,7 +154,7 @@ def answer(question: str, hits: list[dict], provider_name: str,maxtokens=1000) -
         f"[{i}] {_title(h)}（{h['id']}，相似度 {h['score']}）\n{h['text']}"
         for i, h in enumerate(hits, 1))
     prompt = RAG_PROMPT.format(context=context, question=question)
-    return _chat(provider_name, prompt,maxtokens)
+    return _chat(provider_name, prompt)
 
 
 # --------------------------------------------------------------------------- CLI
