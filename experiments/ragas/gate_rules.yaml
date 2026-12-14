@@ -9,7 +9,7 @@
 #   本文件不再引用那批数据；`judge_scores_final.jsonl` 仅作 D8 校准留档。
 
 sample:
-  set: regression        # ← v1 写的是 dev_set，那是错的：门禁跑 regression，基线也要 regression
+  set: regression
   min_samples: 20
 
 metrics:
@@ -33,32 +33,32 @@ metrics:
   # ---- 参考指标：D7 结论是它对检索改善不敏感，只提醒不阻断 ----
   - name: answer_relevancy
     role: reference
-    baseline: 0.813
+    baseline: 0.825
     noise: 0.036
     threshold: 0.74
     action: warn
 
-  # ---- 饱和指标：regression 子集上 20/20 全 1.000，噪声为 0 ----
+  # ---- 饱和指标：regression 子集上 19/20 全 1.000，噪声为 0 ----
   # 这不是 bug，是这批题恰好都答得忠实。连续阈值不可用，靠通过条数兜底。
   - name: faithfulness
     role: core
-    baseline: 1.000
+    baseline: 0.975
     noise: 0.000
     threshold: null      # 噪声为 0 → 不设连续阈值
     fallback: pass_count
-    action: warn    # 饱和：20/20 全 1.0，无法设连续阈值。不计入门禁，仅供观察
+    action: warn
 
   # ---- 兜底：整体质量下滑（条数判据抓不到「全部掉一档」）----
   - name: score
     role: guard
-    baseline: 4.800
+    baseline: 4.600
     noise: 0.300
-    threshold: 4.20
+    threshold: 4.20     # 4.600 − 2×0.300 = 4.00 偏松，保留 4.20 以免放宽门禁
     action: block
 
 pass_criteria:
   score: ">= 4"
-  current_pass_count: 19
+  current_pass_count: 18
   min_pass_count: 16
 
 pairwise:
@@ -74,9 +74,9 @@ meta:
   cross_judge_compare: false
   noise_estimated_at_n: 20
   # ★ 新增：这组阈值的来源，半年后能查到「这个数怎么来的」
-  baseline_source: "regression_v1 / pipeline_deepseek_hybrid_regression.jsonl"
-  baseline_scores: ".cache/scores_regression_v1_hybrid_regression.jsonl"
-  baseline_judge_scores: ".cache/judge_scores_regression_v1.jsonl"
-  baseline_excludes: "不含人工劣化样本（D9 的 q10/q18/q25 已弃用）"
-  updated_at: "TODO"
-  supersedes: "gate_rules v1（基于 D9 all-30 集，含 3 条人工劣化）"
+  baseline_source: "regression_v2 / pipeline_deepseek_hybrid_regression.jsonl（max_tokens=600）"
+  baseline_scores: "experiments/ragas/baseline/scores_regression_baseline.jsonl"
+  baseline_judge_scores: "experiments/ragas/baseline/judge_scores_regression_baseline.jsonl"
+  baseline_excludes: "不含人工劣化样本（D9 的 q10/q18/q25 已弃用）；faithfulness 仍饱和（19×1.0 + 1×0.5），故不设连续阈值"
+  updated_at: "2026-12-14"
+

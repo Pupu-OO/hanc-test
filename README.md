@@ -99,6 +99,14 @@ tests/                       pytest（客户端 / CLI / 配置 / 契约）
 | **val** | 20 | 算 ρ（judge 可信度） | 看结果判断规则是否改善 | 据其分歧改 prompt |
 | **regression** | 20 | **门禁** | 算阈值（**一次**）、判通过/不通过 | 看分歧、改规则、造 fault、算 ρ |
 
+## 三层各自的用途
+
+| 层 | 用途 | 这次做了什么决策                                                                        | 产物 |
+|---|---|-----------------------------------------------------------------------------------------|---|
+| dev | 调参（含全部 5 条污染题） | 2×2 实验（prompt × max_tokens）：预算 200→600 有效（18→19），长度口径无差异（19 vs 19） | `judge_scores_dev_{v2,long,budget,long_v2}.jsonl` |
+| val | 独立复核（无污染题） | 用 regression 阈值卡 val：18/20 通过 → 阈值未过拟合                                     | `judge_scores_val_v1.jsonl` |
+| regression | 只做门禁判定（无污染题） | 阈值 = 基线 − 2×噪声 + 配对差值；不参与任何调参                                         | `judge_scores_base_v2.jsonl` |
+
 > **regression 一旦被用于「看分歧 → 改规则」，就失去门禁资格。**
 >
 > 这就是为什么以下 5 条被排除在 regression 之外（见 `expand_eval_set.py` 的 `DIRTY`）：
@@ -110,6 +118,7 @@ tests/                       pytest（客户端 / CLI / 配置 / 契约）
 > | q37 | 「编造优先于冗余」 |
 >
 > 它们全部放进 dev —— dev 本来就是拿来折腾的。
+
 
 ## 门禁
 
@@ -196,6 +205,10 @@ uv sync
 ollama serve                    # 另开一个终端
 ollama pull nomic-embed-text
 
+#一条命令实现
+uv run python experiments/ragas/evaluate.py --subset regression
+
+#分步实现
 # 1. 切分（若 eval_set 变了）
 uv run python experiments/ragas/expand_eval_set.py --write
 

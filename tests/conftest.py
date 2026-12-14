@@ -57,5 +57,5 @@ def vcr_config():
     return {
         "filter_headers": ["authorization","x-api-key"], # 脱敏
         "match_on": ["uri","method","body"], # 匹配规则
-        "record_mode": "once" # 默认：没带就录，有带就放
+        "record_mode": "none" # 默认：没带就录，有带就放
     }
