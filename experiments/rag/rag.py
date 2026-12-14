@@ -127,7 +127,7 @@ def _chat(provider_name: str, prompt: str) -> str:
             "或只做检索：`rag.py query \"...\"`")
     model, _attempts = chat_full(get_provider(provider_name), prompt,
                                  backoff=0.5, jitter=0.1, temperature=0.0,
-                                 max_tokens=200)     # 限长：能答完即可，避免小模型啰嗦
+                                 max_tokens=600)     # 限长：能答完即可，避免小模型啰嗦
     text = (model.text or "").strip()
 
     # 空回答必须重试一次：deepseek-flash 是**推理模型**，200 token 可能全花在思考上，
