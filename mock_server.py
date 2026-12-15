@@ -1,5 +1,6 @@
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
+#增加deepseek响应格式
 # FAKE_REPLY_ds ={
 #     "id":"2dbac535-d244-4c55-ba35-98fbee4b6c42",
 #     "object":"chat.completion","created":1796812948,
