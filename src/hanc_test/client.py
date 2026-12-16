@@ -36,8 +36,7 @@ def post_with_retry(client,payload,max_attempts=3,
 
                 last = httpx.HTTPStatusError("retryable",request=resp.request,response=resp)
             else:
-                if resp.status_code >= 400:
-                    print(f"kimi_404:[{resp.status_code}] {resp.text[:500]}")
+
                 resp.raise_for_status()   # 4xx：在这里扔，进 except，但立即上抛不重试
                 return resp,attempt       # 只有 2xx才走得到
         if attempt < max_attempts:
